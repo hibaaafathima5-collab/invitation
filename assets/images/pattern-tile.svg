@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <g fill="none" stroke="#B4842E" stroke-width="0.6" opacity="0.16">
+    <!-- paisley motif -->
+    <path d="M44 26 C10 24 2 58 24 76 C42 90 60 80 58 62 C57 50 45 44 37 50 C29 56 33 70 47 72"/>
+    <circle cx="44" cy="26" r="2" fill="#B4842E" stroke="none" opacity="0.5"/>
+    <!-- lotus blossom -->
+    <g transform="translate(168,44)">
+      <path d="M0 0 C -12 -16 -30 -16 -30 0 C -30 16 -12 16 0 0 Z"/>
+      <path d="M0 0 C 12 -16 30 -16 30 0 C 30 16 12 16 0 0 Z"/>
+      <path d="M0 -6 C -7 -20 -7 -34 0 -40 C 7 -34 7 -20 0 -6 Z"/>
+      <circle cx="0" cy="0" r="3" fill="#B4842E" stroke="none" opacity="0.4"/>
+    </g>
+    <!-- connecting vine with leaf ticks -->
+    <path d="M-10 168 C 30 146 50 190 90 168 C 130 146 150 190 190 168 C 210 158 230 168 250 160"/>
+    <path d="M20 164 l6 -10" /><path d="M60 172 l6 -10"/><path d="M110 164 l6 -10"/><path d="M160 172 l6 -10"/>
+    <!-- mandala dot cluster -->
+    <g transform="translate(196,196)">
+      <circle r="12"/>
+      <circle r="5"/>
+      <path d="M0 -12 L0 12 M-12 0 L12 0 M-8.5 -8.5 L8.5 8.5 M-8.5 8.5 L8.5 -8.5"/>
+    </g>
+    <!-- small secondary paisley -->
+    <path d="M20 130 C 4 132 0 150 12 158 C 22 164 32 156 28 146 C 26 141 19 140 17 145" opacity="0.75"/>
+  </g>
+</svg>
