@@ -6,12 +6,24 @@ window.addEventListener('load', () => {
 /* ================= GATE ================= */
 const gate = document.getElementById('gate');
 const blessing = document.getElementById('blessing');
+
+// Background Music
+const bgMusic = document.getElementById('bgMusic');
 document.getElementById('openInviteBtn').addEventListener('click', () => {
+
+  // Play Background Music
+  bgMusic.currentTime = 0;
+  bgMusic.play().catch(error => {
+    console.log("Audio playback failed:", error);
+  });
+
   gate.classList.add('opened');
   spawnPetalBurst(18);
+
   // Skip blessing screen — hide it immediately and go straight to main content
   blessing.classList.add('hide');
   document.body.style.overflow = 'auto';
+
   setTimeout(() => {
     gate.style.display = 'none';
     startPageAnimations();
