@@ -21,8 +21,17 @@
 * { box-sizing:border-box; }
 
 html { scroll-behavior:smooth; }
-
+<script>
+function openInvitation() {
+    document.getElementById("weddingMusic").play();
+    document.getElementById("opening").style.display = "none";
+    document.getElementById("invitation").style.display = "block";
+}
+</script>
 body {
+ <audio id="weddingMusic" loop>
+    <source src="WhatsApp Audio 2026-12-25 at 6.52.30 PM.mpeg" type="audio/mpeg">
+</audio><button onclick="openInvitation()">Open Invitation 🤎</button>
   margin:0;
   color:var(--cream);
   font-family:'DM Sans',sans-serif;
