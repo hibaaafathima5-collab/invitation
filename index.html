@@ -6,308 +6,560 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hiba & Rubin | Wedding Invitation</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Amiri&display=swap" rel="stylesheet">
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans&family=Great+Vibes&display=swap');
+
+:root {
+  --cream:#F1E4D3;
+  --paper:#E8D6C0;
+  --tan:#A17A56;
+  --brown:#4B2E1F;
+  --deep:#2B190F;
+  --gold:#B08D57;
 }
 
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
 body {
-  background: #e9d8c5;
-  color: #604936;
-  font-family: 'Cormorant Garamond', serif;
-  text-align: center;
+  margin:0;
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  background:linear-gradient(135deg,#2B190F,#4B2E1F,#6B4932);
+  overflow-x:hidden;
+}
+
+.music-pill {
+  position:fixed;
+  z-index:20;
+  right:16px;
+  top:16px;
+  border:1px solid var(--gold);
+  border-radius:30px;
+  background:var(--deep);
+  color:var(--cream);
+  padding:10px 15px;
+  cursor:pointer;
 }
 
 .cover {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 30px 20px;
-  background: linear-gradient(135deg, #f3e8dc, #dfc7ae, #eee0d0);
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:28px 16px;
+  position:relative;
 }
 
-.frame {
-  border: 1px solid #a78a6b;
-  padding: 55px 25px;
-  width: 100%;
-  max-width: 600px;
-  position: relative;
+.cover:before {
+  content:"";
+  position:absolute;
+  inset:18px;
+  border:1px solid #B08D5780;
+  pointer-events:none;
 }
 
-.top {
-  font-size: 13px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin-bottom: 35px;
+.cover-card {
+  width:min(440px,92vw);
+  min-height:600px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:48px 28px;
+  background:linear-gradient(160deg,#F1E4D3,#DCC1A2);
+  color:var(--brown);
+  border:1px solid var(--gold);
+  position:relative;
+  box-shadow:0 25px 65px #0007;
 }
 
-.names {
-  font-size: clamp(42px, 9vw, 75px);
-  font-weight: 400;
-  font-style: italic;
-  line-height: 1.1;
+.cover-card:before {
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid #B08D57;
+  pointer-events:none;
 }
 
-.amp {
-  font-size: 35px;
-  margin: 15px;
-  color: #a18566;
+.eyebrow {
+  text-transform:uppercase;
+  letter-spacing:.20em;
+  font-size:10px;
+  color:#765338;
 }
 
-.date {
-  margin: 30px 0;
-  letter-spacing: 3px;
-  font-size: 20px;
+.script {
+  font-family:'Great Vibes',cursive;
 }
 
-.open {
-  background: #785c45;
-  color: #fffaf3;
-  border: none;
-  padding: 14px 35px;
-  font-family: inherit;
-  font-size: 17px;
-  letter-spacing: 2px;
-  cursor: pointer;
-  transition: .3s;
+.cover h1 {
+  font:clamp(44px,11vw,65px)/1.05 'Great Vibes',cursive;
+  margin:20px 0 10px;
+  color:var(--brown);
 }
 
-.open:hover {
-  background: #5c4432;
+.cover-date {
+  font:21px 'Cormorant Garamond',serif;
+  letter-spacing:.13em;
 }
 
-.invitation {
-  display: none;
-  min-height: 100vh;
-  padding: 40px 15px;
+.ornament {
+  color:var(--gold);
+  font-size:25px;
+  margin:20px 0;
+  letter-spacing:.2em;
 }
 
-.card {
-  max-width: 650px;
-  margin: auto;
-  background: #f7efe5;
-  border: 1px solid #c4a98b;
-  padding: 45px 25px;
+.open-btn {
+  margin-top:28px;
+  border:0;
+  background:var(--brown);
+  color:var(--cream);
+  border-radius:30px;
+  padding:14px 27px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-size:11px;
+  cursor:pointer;
 }
 
-.arabic {
-  font-family: 'Amiri', serif;
-  font-size: 30px;
-  line-height: 2;
-  direction: rtl;
-  margin-bottom: 15px;
+.cover-hint {
+  font-size:11px;
+  color:#765338;
+  margin-top:14px;
 }
 
-.quote-title {
-  font-size: 28px;
-  font-style: italic;
-  margin: 15px 0;
+.flower {
+  position:absolute;
+  color:var(--gold);
+  font-size:25px;
 }
 
-.meaning {
-  font-size: 21px;
-  font-style: italic;
-  line-height: 1.7;
+.f1 {top:15%;left:13%;}
+.f2 {top:25%;right:12%;}
+.f3 {bottom:16%;right:18%;}
+
+.hidden {display:none!important;}
+
+.section {
+  padding:78px 18px;
+  text-align:center;
 }
 
-.small {
-  font-size: 14px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin: 35px 0 20px;
+.invite-panel {
+  max-width:760px;
+  margin:auto;
+  background:linear-gradient(145deg,#F1E4D3,#E8D6C0);
+  color:var(--brown);
+  border:1px solid var(--gold);
+  padding:clamp(28px,6vw,60px);
+  box-shadow:0 16px 50px #0003;
+}
+
+h2 {
+  font:clamp(32px,8vw,52px)/1.1 'Cormorant Garamond',serif;
+  font-weight:500;
+  margin:18px 0;
+  color:var(--brown);
 }
 
 .couple {
-  font-size: clamp(36px, 7vw, 55px);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.4;
+  font:clamp(38px,9vw,60px) 'Great Vibes',cursive;
+  color:var(--brown);
 }
 
-.divider {
-  width: 65px;
-  height: 1px;
-  background: #b59a7c;
-  margin: 30px auto;
+.date-line {
+  font:20px 'Cormorant Garamond',serif;
+  letter-spacing:.16em;
+  margin:16px 0;
 }
 
-.details {
-  font-size: 23px;
-  line-height: 1.8;
+.smallcaps {
+  text-transform:uppercase;
+  letter-spacing:.19em;
+  font-size:11px;
+  color:#765338;
 }
 
-.venue {
-  font-size: 28px;
-  font-style: italic;
-  margin-top: 10px;
+.dua {
+  margin:32px auto 0;
+  max-width:620px;
+  line-height:1.9;
+  color:#765338;
 }
 
-.footer {
-  margin-top: 40px;
-  font-size: 17px;
-  font-style: italic;
-  line-height: 2;
+.arabic {
+  font-family:serif;
+  font-size:clamp(23px,5vw,32px);
+  line-height:1.9;
+  direction:rtl;
+  margin:22px 0;
+}
+
+.venue-card {
+  max-width:700px;
+  margin:auto;
+  padding:36px 24px;
+  background:linear-gradient(145deg,#DCC1A2,#C6A17C);
+  border:1px solid var(--gold);
+  color:#3F2618;
+}
+
+.venue-name {
+  font:32px 'Cormorant Garamond',serif;
+  margin:15px 0;
+}
+
+.map-link {
+  display:inline-block;
+  margin-top:18px;
+  padding:12px 20px;
+  border:1px solid var(--brown);
+  color:var(--brown);
+  text-decoration:none;
+  border-radius:28px;
+  font-size:12px;
+}
+
+.map-link:hover {
+  background:var(--brown);
+  color:var(--cream);
+}
+
+.location-qr {
+  display:block;
+  width:170px;
+  height:170px;
+  margin:22px auto 0;
+  padding:8px;
+  background:#fff;
+  border:1px solid var(--gold);
+}
+
+.rsvp-panel {
+  max-width:700px;
+  margin:auto;
+  padding:40px 22px;
+  background:var(--cream);
+  color:var(--brown);
+  border:1px solid var(--gold);
+}
+
+.rsvp-question {
+  font:27px 'Cormorant Garamond',serif;
+  margin:18px 0 25px;
+}
+
+.choices {
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  justify-content:center;
+}
+
+.choice {
+  border:0;
+  padding:15px 24px;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:13px;
+  transition:transform .2s;
+}
+
+.choice:hover {
+  transform:scale(1.05);
+}
+
+.yes {
+  background:var(--brown);
+  color:var(--cream);
+}
+
+.no {
+  background:#8B6A50;
+  color:#FFF5E8;
+}
+
+.thankyou {
+  margin:26px auto 0;
+  max-width:500px;
+  min-height:75px;
+  font:25px 'Great Vibes',cursive;
+  color:#6B4932;
+}
+
+.thankyou.show {
+  animation:fadeUp .5s ease,pulse 1s ease .5s;
+}
+
+footer {
+  text-align:center;
+  padding:30px 16px 55px;
+  font:22px 'Great Vibes',cursive;
+  color:#DCC1A2;
+}
+
+@keyframes fadeUp {
+  from {opacity:0;transform:translateY(24px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+@keyframes pulse {
+  0%,100% {transform:scale(1);}
+  50% {transform:scale(1.06);}
 }
 
 @media(max-width:480px) {
-  .frame {
-    padding: 45px 15px;
-  }
-
-  .card {
-    padding: 35px 15px;
-  }
-
-  .arabic {
-    font-size: 26px;
-  }
-
-  .meaning {
-    font-size: 19px;
-  }
+  .cover-card {min-height:560px;}
+  .section {padding:58px 14px;}
+  .invite-panel {padding:32px 22px;}
 }
 </style>
 </head>
 
 <body>
 
-<!-- OPENING PAGE -->
+<!-- Music file should be beside index.html -->
+<audio id="weddingMusic" src="wedding-nasheed.mp3" loop preload="auto"></audio>
+
+<button class="music-pill" id="musicToggle">♫ Music on</button>
 
 <section class="cover" id="cover">
 
-  <div class="frame">
+  <span class="flower f1">✧</span>
+  <span class="flower f2">❀</span>
+  <span class="flower f3">✧</span>
 
-    <p class="top">Together with our families</p>
+  <div class="cover-card">
 
-    <h1 class="names">Hiba Fathima</h1>
-
-    <p class="amp">&</p>
-
-    <h1 class="names">Rubin Arshak</h1>
-
-    <p class="date">25 · 09 · 2027</p>
-
-    <button class="open" onclick="openInvitation()">
-      OPEN INVITATION ♡
-    </button>
-
-    <p class="footer">
-      A beautiful beginning, Insha Allah
-    </p>
-
-  </div>
-
-</section>
-
-
-<!-- WEDDING INVITATION -->
-
-<section class="invitation" id="invitation">
-
-  <div class="card">
-
-    <p class="small">Bismillahir Rahmanir Raheem</p>
-
-    <p style="font-size:21px; line-height:1.8;">
-      With the blessings of Allah and our families,
-      we invite you to share in the joy of our
-      wedding and the beginning of our journey together.
-    </p>
-
-    <div class="divider"></div>
-
-    <!-- WEDDING DUA -->
-
-    <p class="arabic">
-      بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
-    </p>
-
-    <h2 class="quote-title">
-      BarakAllahu Lakuma
-    </h2>
-
-    <p class="meaning">
-      May Allah bless you both and join you together in goodness.
-    </p>
-
-    <div class="divider"></div>
-
-    <p class="small">Wedding Invitation</p>
-
-    <h1 class="couple">
-      Hiba Fathima
-      <br>
-      <span style="font-size:30px;">&</span>
-      <br>
-      Rubin Arshak
-    </h1>
-
-    <div class="divider"></div>
-
-    <p class="small">The Wedding Day</p>
-
-    <div class="details">
-
-      <p>Saturday</p>
-
-      <h2 style="font-size:35px; font-weight:400;">
-        25 September 2027
-      </h2>
-
-      <div class="divider"></div>
-
-      <p>Venue</p>
-
-      <h2 class="venue">
-        Bride's Residence
-      </h2>
-
+    <div class="eyebrow" style="font-family:serif;font-size:24px;letter-spacing:0;line-height:1.8" dir="rtl">
+      بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
     </div>
 
-    <div class="divider"></div>
+    <div class="eyebrow">A joyful day, by Allah's grace</div>
 
-    <p class="footer">
-      With love, duas & happiness
-      <br>
-      Hiba & Rubin
-      <br>
-      Insha Allah
+    <div class="ornament">❧ ✦ ❧</div>
+
+    <div class="script" style="font-size:32px">Save the Date</div>
+
+    <h1>
+      <span style="display:block">Hiba</span>
+      <span style="display:block;font-size:.58em;font-family:'Cormorant Garamond',serif;letter-spacing:.12em;margin:12px 0">Weds</span>
+      <span style="display:block">Rubin</span>
+    </h1>
+
+    <div class="cover-date">25 · 09 · 2027</div>
+
+    <div class="ornament">✧ ❀ ✧</div>
+
+    <p style="font:italic 18px 'Cormorant Garamond',serif;color:#765338">
+      A beautiful beginning, InshaAllah
     </p>
 
-  </div>
+    <button class="open-btn" id="openInvite">Open Invitation ✦</button>
 
+    <div class="cover-hint">Tap to open and listen to the nasheed</div>
+
+  </div>
 </section>
 
+<main id="invitation" class="hidden">
 
-<!-- WEDDING NASHEED -->
+  <section class="section">
+    <div class="invite-panel">
 
-<audio id="nasheed" loop>
-  <source src="assets/wedding-nasheed.mp3" type="audio/mpeg">
-</audio>
+      <div class="smallcaps">With the blessings of Allah</div>
 
+      <div class="ornament">❧ ✦ ❧</div>
+
+      <div class="couple">Hiba Fathima</div>
+
+      <div style="font:25px 'Cormorant Garamond',serif;color:#B08D57;margin:8px">
+        and
+      </div>
+
+      <div class="couple">Rubin Arshak</div>
+
+      <div class="date-line">25 SEPTEMBER 2027</div>
+
+      <div class="smallcaps">Invite you to share in their happiness</div>
+
+      <div class="ornament">✧ ❀ ✧</div>
+
+      <div class="dua">
+
+        <div class="smallcaps">Make dua for the couple</div>
+
+        <div class="arabic">
+          بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+        </div>
+
+        <p><em>BarakAllahu Lakuma</em></p>
+
+        <p>May Allah bless you both and join you together in goodness.</p>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="venue-card">
+
+      <div class="smallcaps">The celebration</div>
+
+      <h2>Our Wedding</h2>
+
+      <div class="venue-name">Bride’s Residence</div>
+
+      <div class="date-line">Saturday · 25 September 2027</div>
+
+      <p style="font:italic 17px 'Cormorant Garamond',serif">
+        We would be delighted to have you with us.
+      </p>
+
+      <a class="map-link" id="mapLink" href="#" target="_blank" rel="noopener">
+        ⌖ View Location
+      </a>
+
+      <p class="smallcaps" style="margin-top:18px">
+        Scan the QR code to find the venue
+      </p>
+
+      <a id="qrLink" href="#" target="_blank" rel="noopener">
+        <img class="location-qr" id="locationQR" alt="Scan to open wedding location in Google Maps">
+      </a>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="rsvp-panel">
+
+      <div class="smallcaps">Kindly let us know</div>
+
+      <h2>Will you be attending?</h2>
+
+      <p class="rsvp-question">
+        We hope to celebrate this special day with you 🤎
+      </p>
+
+      <div class="choices">
+
+        <button class="choice yes" data-answer="yes">
+          Yes, InshaAllah 🤎
+        </button>
+
+        <button class="choice no" data-answer="no">
+          Sorry, I can’t attend
+        </button>
+
+      </div>
+
+      <div id="thankyou" class="thankyou" aria-live="polite"></div>
+
+      <p class="smallcaps" style="margin-top:18px">
+        Kindly let us know if you can attend.
+      </p>
+
+    </div>
+  </section>
+
+  <footer>
+    May Allah place barakah in this union ♡<br>
+    <span style="font:10px 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase">
+      Hiba & Rubin · 2027
+    </span>
+  </footer>
+
+</main>
 
 <script>
 
-function openInvitation() {
+// Google Maps wedding venue
+const mapURL = "https://www.google.com/maps/place/11%C2%B041'46.3%22N+75%C2%B037'19.1%22E/@11.6961954,75.6193829,17z/data=!3m1!4b1!4m4!3m3!8m2!3d11.6961954!4d75.6219578?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D";
 
-  document.getElementById("cover").style.display = "none";
+// Map button and QR code
+document.getElementById("mapLink").href = mapURL;
+document.getElementById("qrLink").href = mapURL;
 
-  document.getElementById("invitation").style.display = "block";
+document.getElementById("locationQR").src =
+"https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" +
+encodeURIComponent(mapURL);
 
-  const song = document.getElementById("nasheed");
+// Open invitation and play music
+const openBtn = document.getElementById("openInvite");
+const cover = document.getElementById("cover");
+const invitation = document.getElementById("invitation");
+const music = document.getElementById("weddingMusic");
+const musicToggle = document.getElementById("musicToggle");
 
-  song.play().catch(error => {
-    console.log("Audio playback was blocked:", error);
+let musicPlaying = false;
+
+openBtn.addEventListener("click", async () => {
+
+  cover.classList.add("hidden");
+  invitation.classList.remove("hidden");
+
+  invitation.scrollIntoView({behavior:"smooth"});
+
+  try {
+    await music.play();
+    musicPlaying = true;
+    musicToggle.textContent = "♫ Music on";
+  } catch(error) {
+    musicToggle.textContent = "♫ Tap for music";
+  }
+
+});
+
+// Music control
+musicToggle.addEventListener("click", async () => {
+
+  if(musicPlaying) {
+    music.pause();
+    musicPlaying = false;
+    musicToggle.textContent = "♫ Music off";
+  } else {
+    try {
+      await music.play();
+      musicPlaying = true;
+      musicToggle.textContent = "♫ Music on";
+    } catch(error) {
+      musicToggle.textContent = "♫ Music unavailable";
+    }
+  }
+
+});
+
+// RSVP thank-you animation
+const thankyou = document.getElementById("thankyou");
+
+document.querySelectorAll(".choice").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    thankyou.classList.remove("show");
+    void thankyou.offsetWidth;
+
+    if(button.dataset.answer === "yes") {
+
+      thankyou.innerHTML =
+      "Alhamdulillah! We can’t wait to celebrate with you! 🤎";
+
+    } else {
+
+      thankyou.innerHTML =
+      "You’ll be missed. Please keep us in your duas. 🤍";
+
+    }
+
+    thankyou.classList.add("show");
+
   });
 
-  window.scrollTo(0, 0);
-}
+});
 
 </script>
 
